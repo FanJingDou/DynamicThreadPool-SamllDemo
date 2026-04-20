@@ -1,18 +1,9 @@
 package org.fjd.dynamicthreadpool.entity;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
 
-/**
- * @Program: DynamicThreadPool
- * @ClassName: ThreadPoolProperties
- * @Author: FanJD
- * @Date: 2026-04-19 21:44:49
- * @JDKVersion: 21
- * @Version 1.0
- * @Description
- */
+
 @Component
 @ConfigurationProperties(prefix = "threadpool")
 public class ThreadPoolProperties {
