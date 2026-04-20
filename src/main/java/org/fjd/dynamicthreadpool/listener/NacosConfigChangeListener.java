@@ -38,8 +38,13 @@ public class NacosConfigChangeListener {
         log.info("  - keepAliveSeconds: {}", threadPoolProperties.getKeepAliveSeconds());
         log.info("========================================");
 
-
-
+        if (corePoolSize < 0 || maxPoolSize < 1 || corePoolSize > maxPoolSize) {
+            String errorMsg = String.format(
+                    "线程池参数配置错误: corePoolSize=%d, maxPoolSize=%d, keepAliveSeconds=%d",
+                    corePoolSize, maxPoolSize, keepAliveSeconds);
+            log.error(errorMsg);
+            throw new IllegalStateException(errorMsg);
+        }
 
         customThreadPool.setCorePoolSize(corePoolSize);
         customThreadPool.setMaximumPoolSize(maxPoolSize);
