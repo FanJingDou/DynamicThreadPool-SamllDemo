@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: test
+  config:
+    import: optional:nacos:threadpool.yaml
+  cloud:
+    nacos:
+      server-addr: 192.168.2.144:8848
+      discovery:
+        server-addr: ${spring.cloud.nacos.server-addr}
+      config:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        file-extension: yaml
+        refresh-enabled: true
+
+      username: nacos
+      password: nacos
+server:
+  port: 8082
+
+
+
